@@ -188,11 +188,15 @@
   }
 
   // Appelée une seule fois à la fin de chaque partie.
-  // C'est ici que l'on branchera le site web plus tard.
   function finDePartie(scoreFinal) {
     if (scoreFinal > meilleur) {
       meilleur = scoreFinal;
       ecrireMeilleur(meilleur);
+    }
+    // Dans le site, le jeu est affiché dans une page : il lui envoie le score.
+    // Le message n'est remis que si cette page vient du même site.
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'meteore:fin', score: scoreFinal }, window.location.origin);
     }
   }
 

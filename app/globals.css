@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Une seule ambiance : bleu nuit, comme le jeu, et le doré pour seul accent. */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: 225 63% 6%; /* #060b1a, autour du jeu */
+    --foreground: 0 0% 98%;
+    --card: 227 63% 12%; /* #0b1330, le fond du jeu */
+    --card-foreground: 0 0% 98%;
+    --popover: 227 63% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 44 90% 61%; /* #f5c542, les étoiles */
+    --primary-foreground: 225 63% 6%;
+    --secondary: 227 45% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 227 45% 18%;
+    --muted-foreground: 226 33% 75%;
+    --accent: 227 45% 18%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 90% 74%; /* textes d'erreur */
+    --destructive-foreground: 225 63% 6%;
+    --border: 226 40% 20%;
+    --input: 226 30% 42%;
+    --ring: 44 90% 61%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-ring;
+  }
+}
