@@ -1,0 +1,27 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  /* Page figée : un canvas trop grand ne peut pas élargir la page sur téléphone. */
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060b1a;
+  /* Pas de défilement, de zoom ni de sélection quand on joue au doigt. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* La taille du canvas est calculée dans game.js (adapterTaille). */
+canvas {
+  display: block;
+  flex: none;
+  background: #0b1330;
+}
